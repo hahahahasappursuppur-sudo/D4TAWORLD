@@ -1,0 +1,943 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4zePrivate</title>
+    <!-- Tailwind CSS ve Google Fonts Anton & Inter yüklemeleri -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.07em;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #06070a;
+            background-image: radial-gradient(circle at 50% 120%, #1a0808 0%, #06070a 60%);
+        }
+        /* Cam efekti (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        /* Kırmızı vurgulu cam efekti */
+        .glass-card-red {
+            background: rgba(239, 68, 68, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+        .glass-card-red:hover {
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.1);
+        }
+        /* Özel kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06070a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ef4444;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between pt-16 selection:bg-red-600 selection:text-black">
+
+    <!-- Üst Bar (Sticky Glass Navbar) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/10 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-anton text-2xl text-red-600 tracking-wider hover:text-red-500 transition-colors uppercase">
+                M4zePrivate
+            </a>
+            <span class="text-xs bg-red-950/80 text-red-400 border border-red-800/50 px-3 py-1.5 rounded-full font-semibold uppercase tracking-wider">
+                Private Portal
+            </span>
+        </div>
+    </nav>
+
+    <!-- Giriş Bölümü (Hero) -->
+    <header class="min-h-[85vh] flex flex-col justify-center items-center text-center px-4 relative mt-4">
+        <!-- Arka Plan Kırmızı Işık Efekti -->
+        <div class="absolute w-[300px] h-[300px] bg-red-900/10 blur-[100px] rounded-full top-1/4 pointer-events-none"></div>
+        
+        <!-- Yönlendirme ve Şifre Alanı -->
+        <div class="max-w-2xl w-full z-10 px-2">
+            <!-- Cam Efektli Üst Başlık -->
+            <div class="inline-block glass-panel border border-red-500/20 px-6 py-4 rounded-2xl mb-8 shadow-2xl">
+                <span class="font-anton text-2xl md:text-4xl text-white tracking-widest uppercase">
+                    DATALAR İÇİN AŞAĞI KAYDIR
+                </span>
+            </div>
+
+            <!-- WinRAR Bilgi Kartı -->
+            <div class="glass-card-red rounded-2xl p-6 md:p-8 shadow-2xl transition-all duration-300">
+                <p class="text-xs uppercase tracking-[0.2em] text-red-500 font-bold mb-2">Güvenlik & Şifre</p>
+                <div class="bg-black/40 border border-neutral-800 rounded-xl p-4 select-all cursor-pointer hover:bg-black/60 transition-colors group" onclick="copyPassword()">
+                    <p class="text-base md:text-lg font-mono text-neutral-300">
+                        Bütün WinRAR Arşivleri'nin Şifresi: 
+                        <span class="text-red-500 font-bold block md:inline mt-1 md:mt-0 md:ml-2 group-hover:underline">@devrelax</span>
+                    </p>
+                </div>
+                <p class="text-xs text-neutral-400 mt-3 flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                    Kopyalamak için üzerine tıklayabilirsiniz
+                </p>
+            </div>
+        </div>
+
+        <!-- Aşağı Kaydır Animasyon İkonu -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
+            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Veritabanı Listesi -->
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-16 w-full flex-grow">
+        
+        <!-- Arama Motoru -->
+        <div class="mb-16 max-w-md mx-auto">
+            <div class="glass-panel rounded-2xl p-6 border border-neutral-800/80">
+                <h2 class="font-anton text-2xl text-center text-red-600 mb-4 uppercase tracking-wider">Hızlı Arama</h2>
+                <div class="relative">
+                    <input type="text" id="searchInput" onkeyup="filterData()" placeholder="Arşiv adını yazın..." 
+                        class="w-full bg-neutral-950/95 border border-neutral-800 focus:border-red-600 text-white rounded-xl px-4 py-3.5 outline-none transition-all duration-200 text-center text-sm">
+                </div>
+            </div>
+        </div>
+
+        <!-- Link Grid Yapısı -->
+        <div id="dataGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- 1. 400k Vesika -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">400k Vesika</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #01</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1bmgiE1ZQ4aMQEzDRSSAs9WVfX2Kls4QV/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 2. 6m Aşı -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">6m Aşı</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #02</span>
+                </div>
+                <a href="https://drive.google.com/file/d/13WB2iD0_-2wTXKQzuH5VfJBNTtkOeK-0/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 3. 1m Meslek -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">1m Meslek</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #03</span>
+                </div>
+                <a href="https://drive.google.com/file/d/13ZPHEyz_kqL2QAEQFbBX19DBVA6CoAjE/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 4. 100k Üniversite -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">100k Üniversite</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #04</span>
+                </div>
+                <a href="https://drive.google.com/file/d/15BYhR0xU9neTFGCPI_-y0HEttdc5wHvm/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 5. 77k Üniversite -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">77k Üniversite</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #05</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1617DX8JBgpk80_6wSOwP7D79fPnuN75a/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 6. 54m Secmen 2015 -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">54m Seçmen 2015</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #06</span>
+                </div>
+                <a href="https://drive.google.com/file/d/167XC60hDxvvX5NgNYyIPXIYhUvwV-sCS/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 7. 81m Adres (2009 - 2024) -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">81m Adres (09-24)</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #07</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1BRTriBMqp4ZSvlNMsUGfnW_L2v-fEiGV/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 8. 3m Craftrise -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">3m Craftrise</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #08</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1FCFS21r81XVUM15mfRiYG9kC5QdtMwJ7/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 9. 5m Hgs -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">5m Hgs</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #09</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1GzJ4us2Kc76QRpfEhI40pBWRmFBNueeK/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 10. 2m Sgk -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2m Sgk</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #10</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1JCr3AROaOt3Nxfy7_oYyeapUNFS5zoYB/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 11. 9m Ak Parti -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">9m Ak Parti</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #11</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1JEv5p_bMUNPGPMKiiAfXM-6iHwGahvUm/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 12. 2m Kocaeli Tapu -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2m Kocaeli Tapu</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #12</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1NqCCiXTWN7y0zJs_cjKV4UtMrMOrZ8s_/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 13. 25m Okul No -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">25m Okul No</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #13</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1QK6b2J2mVEYyHCXFNvcyVTHJPviK2DKW/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 14. 57k Plaka -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">57k Plaka</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #14</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1U73OzRx4nlBFTCzZFPYcgZN__iKHLRSz/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 15. 240k Ölüm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">240k Ölüm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #15</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1YQTRbCiT7DRz8ocSsWRmT8b-akB2it7P/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 16. 5m Okul No -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">5m Okul No</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #16</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1ZHZPIZEo-cgewe-3_zI5tBESf8a02vTG/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 17. 20m İş Yeri -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">20m İş Yeri</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #17</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1dJ6uMyRqZIxNZ9ozF6dDESuaoxYXgi-U/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 18. 60k Vesika -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">60k Vesika</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #18</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1gisHgOssuvrtCy7mONEv3JmDiR3N6id9/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 19. 3m Yabancı -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">3m Yabancı</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #19</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1hgmF5s6OO-hW6H0pKFSng3L5DpIVAF-x/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 20. 8m İstanbul Tapu -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">8m İstanbul Tapu</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #20</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1juEwo-4jQoGKwbcH8Stc9sqZ5yPlkRpE/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 21. 2m Akgençlik -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2m Akgençlik</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #21</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1m7LwpmTCKdxZ9ARxhU_untJyEMqOrNtW/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 22. 600k Instagram -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">600k Instagram</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #22</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1oxxqUuCQQNGF51pAydLftcPeW-A1V4F-/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 23. 20m Türkiye Facebook -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">20m TR Facebook</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #23</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1x8OlCwowDwrRATJJs8lQii96Zy8xGRac/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 24. 97m 33 İl Tapu -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">97m 33 İl Tapu</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #24</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1uBsIGe5mFe_8tiqFewywDextSPF6Rabv/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 25. 83m Adres -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">83m Adres</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #25</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1w3dxU6Dr9AtCN9LxaGIyTcxyShQcEylQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 26. 109m Tc Pro -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">109m Tc Pro</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #26</span>
+                </div>
+                <a href="https://drive.google.com/file/d/15QnumnhgZsiAy9vaILMFpxMpGymWvk57/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 27. 195m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">195m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #27</span>
+                </div>
+                <a href="https://drive.google.com/file/d/16UUUBaqFqRD1guzNEk8hjvKZ3cHfZNUX/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 28. 135m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">135m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #28</span>
+                </div>
+                <a href="https://drive.google.com/file/d/19rWIa_iJz3IWFfRBog61ZgvoeQ68o7-9/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 29. 116m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">116m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #29</span>
+                </div>
+                <a href="https://drive.google.com/file/d/19wAhByABb-KssZUWiFilIk0ANekiIef0/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 30. 145m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">145m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #30</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1UiAJHwe6VDHlrKd7GuqM8j-lfi2lmsgM/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 31. 120m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">120m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #31</span>
+                </div>
+                <a href="https://drive.google.com/file/d/19vEG1Bag-TeB0G6zH_qGS5MiCGBotcMg/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 32. 50m Vatandaş -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">50m Vatandaş</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #32</span>
+                </div>
+                <a href="https://drive.google.com/file/d/10cBYrxgOHfuJ_HB63pjq9nQ987NyWSFE/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 33. 180k Bursa Sicil -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">180k Bursa Sicil</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #33</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1AUx97-Ij0eDJasMce7vokE689-258gLX/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 34. 186k Seri No -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">186k Seri No</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #34</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1PBQYnZMs7TzywEVFyk-EpsD8ljiDApie/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 35. 101m -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">101m</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #35</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1Ut7EPR7ZzmKf-do2GaHE1YkYitcStFOC/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 36. 313k İşler Öğretmen -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">313k İşler Öğrt.</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #36</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1fwTaIcKa7qGrbxenTtscwxhoHiMtUCad/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 37. 289k Vergi -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">289k Vergi</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #37</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1nYuq4oLvBPKMUEURuo_HHs_OIIhK3MBE/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 38. 300k İys -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">300k İys</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #38</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1o3asYbAsX70KlAfxfLQwTNIQ8-mnx1hW/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 39. 178k Öğretmen -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">178k Öğretmen</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #39</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1r3ak2bzZ9aVodFTuRBbjmAJuF6A61s6X/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 40. 800k İşler Öğrenci -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">800k İşler Öğrn.</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #40</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1z4og5-Ip0TQutEXH0lZ1cX0EzugZ6xdb/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 41. 81m Us Wireless -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">81m Us Wireless</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #41</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1LauARf7qfYe8dnjKZtOmbpDC_6G0Ce7v/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 42. Seçmen 2015 -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">Seçmen 2015</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #42</span>
+                </div>
+                <a href="https://drive.google.com/file/d/12sJqXnrWsd9yi-S7ryk8ILfKFTsJQ8Op/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 43. 23m e-Okul -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">23m e-Okul</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #43</span>
+                </div>
+                <a href="https://drive.google.com/file/d/18GQ4culyLH0X7nxcv4R_aYtir_4SO_4I/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 44. Mobil Mernis -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">Mobil Mernis</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #44</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1cB64DQiXol4DUQwcFJPgEVN2JqKbSN7i/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 45. 116m -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">116m</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #45</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1V3dY82ZQdcP-B2GhIU0fgh6NXLJI0B0O/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 46. 33 İl Tapu -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">33 İl Tapu</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #46</span>
+                </div>
+                <a href="https://drive.google.com/file/d/17q_0PBvBcIjhQ_2nWeZqWsT0gPlVctui/view?usp=drive_link" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 47. 1.5m Sgk -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">1.5m Sgk</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #47</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1frrCLSBp3qMQbJIqH_TFzDw2IhclJIy6/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 48. 20m Facebook -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">20m Facebook</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #48</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1NhqRYTf4EHesNJ8dtkVaXeIjNK3p7iRn/view?usp=drive_link" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 49. Tc Pro -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">Tc Pro</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #49</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1cjvSm749Jro-eujTHd4RqNbk8Wpa9bCD/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 50. 145m -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">145m</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #50</span>
+                </div>
+                <a href="https://drive.google.com/file/d/19llOkN6cs9hBd_ZTh_3LSnaSCMvCPfbS/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 51. 135m -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">135m</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #51</span>
+                </div>
+                <a href="https://drive.google.com/file/d/10VS4w_B6BO8jMUJFdNxXQQqdVqfxHnZY/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 52. 20m Sgk -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">20m Sgk</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #52</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1K9QRwfW_auglD1BpRIP7q0dh_lBAm6Fr/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 53. 2m Rusya Mail Telefon -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2m Rusya Mail</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #53</span>
+                </div>
+                <a href="https://drive.google.com/file/d/10Bh67vZLTgPW7oZ7k7yKkUYRWlNLuT4j/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 54. 2.5m Craftrise -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2.5m Craftrise</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #54</span>
+                </div>
+                <a href="https://drive.google.com/file/d/10Yj-Y73r8Mgh86ghproJgodHv92Hi2Aq/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 55. 387k Discord -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">387k Discord</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #55</span>
+                </div>
+                <a href="https://drive.google.com/file/d/12aMEJg1LJGepzA6AU4o9w-L3HS9imez0/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 56. 5m Çin Kfc -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">5m Çin Kfc</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #56</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1EInovg_RvErarStsM7ZONRiWKk6nZG6P/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 57. 2.5m Yabancı -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">2.5m Yabancı</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #57</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1K8uwCCMLGDB2LXGprv6xd1nLwYLPAwEJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 58. 360k 1xbet -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">360k 1xbet</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #58</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1Vn5zTdv6S8Ir2SC6Ct19cuR4VSfO4yW0/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 59. 10m Ak Parti -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">10m Ak Parti</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #59</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1etJgiHvw2vs5nn6hiz2Ix7UZwfFEpMi-/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 60. 500k Tuttur -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">500k Tuttur</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #60</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1ezuSXr5uEkrva0bxvIY4KNxvpnS50cXx/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 61. 550k İnstagram -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">550k İnstagram</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #61</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1gaI10FbTu32oMljxPxTEpEMuys7lmV_O/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+            <!-- 62. 200m Gsm -->
+            <div class="data-card glass-card-red rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+                <div>
+                    <h3 class="font-anton text-lg text-red-600 tracking-wider uppercase mb-1">200m Gsm</h3>
+                    <span class="text-xs text-neutral-400 block mb-4 font-mono">ID: #62</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1oo6_RJcd9qWywx6l0yvol9cRXbOyQdow/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                    class="block text-center w-full bg-red-600/10 hover:bg-red-600 border border-red-600/30 hover:border-red-600 text-red-500 hover:text-black font-anton tracking-widest uppercase py-2.5 px-4 rounded-xl transition-all duration-200 text-sm">
+                    İNDİR
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Arama Sonucu Bulunamazsa Gösterilecek Bölüm -->
+        <div id="noResults" class="hidden text-center py-16">
+            <p class="text-xl text-neutral-500 font-anton uppercase tracking-widest">Eşleşen data bulunamadı.</p>
+        </div>
+    </main>
+
+    <!-- Bildirim Balonu (Şifre kopyalandığında tetiklenir) -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-red-600 text-black font-anton text-sm tracking-widest px-6 py-4 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.4)] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+        ŞİFRE PANOYA KOPYALANDI!
+    </div>
+
+    <!-- Alt Bilgi Bölümü (Footer) -->
+    <footer class="w-full bg-black/80 border-t border-neutral-900/60 py-12 px-4 text-center mt-auto backdrop-blur-md">
+        <p class="font-anton text-3xl md:text-4xl text-red-600 tracking-widest uppercase mb-4 animate-pulse">
+            Tüm datalar bunlardı.
+        </p>
+        <p class="text-[10px] text-neutral-600 uppercase tracking-[0.3em]">
+            &copy; 2026 M4zePrivate. Tüm hakları saklıdır.
+        </p>
+    </footer>
+
+    <!-- Arama ve Şifre Kopyalama Fonksiyonları -->
+    <script>
+        function filterData() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const grid = document.getElementById('dataGrid');
+            const cards = grid.getElementsByClassName('data-card');
+            const noResults = document.getElementById('noResults');
+            let hasVisibleCard = false;
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getElementsByTagName('h3')[0];
+                if (title) {
+                    const textValue = title.textContent || title.innerText;
+                    if (textValue.toUpperCase().indexOf(filter) > -1) {
+                        cards[i].style.display = "";
+                        hasVisibleCard = true;
+                    } else {
+                        cards[i].style.display = "none";
+                    }
+                }
+            }
+
+            if (hasVisibleCard) {
+                noResults.classList.add('hidden');
+            } else {
+                noResults.classList.remove('hidden');
+            }
+        }
+
+        function copyPassword() {
+            // Pano Kopyalama Fallback
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = "@devrelax";
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            // Toast bildirim balonunu göster
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
+
+```
